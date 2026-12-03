@@ -32,7 +32,6 @@ let g:screen_size_restore_pos = 1
 
 filetype off
 filetype plugin indent off
-set runtimepath+=$HOME/_vim
 "set rtp+=$GOROOT/misc/vim
 filetype plugin indent on
 syntax on

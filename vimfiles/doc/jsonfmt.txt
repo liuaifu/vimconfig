@@ -1,0 +1,49 @@
+*jsonfmt.txt*   GVim/Vim 一键格式化 JSON                          *jsonfmt*
+
+作者：土星
+适用：Vim / GVim 9.x（Windows 及其它平台）
+
+简介 ~
+    本插件提供三种触发方式：
+      1. 工具栏按钮（花括号图标），点击即可格式化当前 JSON 文本；
+      2. :JsonFormat 命令，可指定行范围；
+      3. <Plug>(jsonfmt) 映射，便于自定义快捷键。
+
+    格式化完全由 Vimscript 实现，不依赖 jq、Python 等外部程序。字符串和
+    数字保持原样，不会改变 1.2300、-1e+10、123456789012345678901234567890
+    之类的写法；空对象 {} 和空数组 [] 保持在一行内。
+
+安装 ~
+    文件位置（Windows 默认用户目录）：
+        ~/vimfiles/plugin/jsonfmt.vim
+        ~/vimfiles/autoload/jsonfmt.vim
+        ~/vimfiles/bitmaps/jsonfmt.bmp
+        ~/vimfiles/doc/jsonfmt.txt
+
+    重新启动 GVim 即自动加载。若工具栏没有显示，执行：
+        :set guioptions+=T
+
+用法 ~
+    :JsonFormat                 格式化整个缓冲区
+    :1,10JsonFormat             格式化第 1 到 10 行
+    :'<,'>JsonFormat            在可视模式下格式化选中的行
+
+    工具栏按钮默认位于“打开”“保存”按钮之后，悬停显示名称
+    “Format JSON”。
+
+    <Plug> 映射示例（写入 vimrc）：
+        nmap <F12> <Plug>(jsonfmt)
+        xmap <F12> <Plug>(jsonfmt)
+
+配置 ~
+    let g:jsonfmt_indent = 4        " 缩进空格数，默认 2
+    let g:jsonfmt_no_toolbar = 1    " 设为 1 则不添加工具栏按钮
+
+行为说明 ~
+    - 只处理 JSON 的结构（括号、逗号、冒号、缩进），不校验语义
+      （例如重复键、数字溢出）。
+    - 括号不匹配或字符串未闭合时会提示错误，缓冲区内容保持不变。
+    - 一次 :JsonFormat 只产生一个撤销步骤，按 u 可整体恢复。
+    - 格式化选中的部分行时，会根据选区前的括号深度自动缩进。
+
+vim:tw=78:ts=8:ft=help:norl:
